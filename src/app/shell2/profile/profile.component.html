@@ -1,0 +1,39 @@
+<div class="profile-container">
+  <h3>Hồ sơ người dùng</h3>
+
+  <div class="profile-card">
+    <div class="profile-avatar">
+      <div class="avatar-circle">{{ getUserInitials() }}</div>
+    </div>
+    <div class="profile-info">
+      <h4>{{ userData?.name || 'Người dùng' }}</h4>
+      <p class="user-role">{{ userData?.email || 'user@example.com' }}</p>
+    </div>
+  </div>
+
+  <div class="info-section">
+    <h4>Thông tin chi tiết</h4>
+    <div class="info-grid">
+      <div class="info-item">
+        <span class="label">Họ và tên</span>
+        <span class="value">{{ userData?.name || 'Chưa cập nhật' }}</span>
+      </div>
+      <div class="info-item">
+        <span class="label">Email</span>
+        <span class="value">{{ userData?.email || 'Chưa cập nhật' }}</span>
+      </div>
+      <div class="info-item">
+        <span class="label">Số điện thoại</span>
+        <span class="value">{{ userData?.phone || 'Chưa cập nhật' }}</span>
+      </div>
+      <div class="info-item">
+        <span class="label">Địa chỉ</span>
+        <span class="value">{{ userData?.address || 'Chưa cập nhật' }}</span>
+      </div>
+    </div>
+  </div>
+
+  <button (click)="updateProfile()" class="btn btn-submit">
+    Cập nhật thông tin
+  </button>
+</div>

@@ -1,0 +1,74 @@
+<div class="form-container">
+  <h3>Biểu mẫu đăng ký</h3>
+
+  <form class="user-form">
+    <div class="form-group">
+      <label for="name">Họ và tên</label>
+      <input
+        type="text"
+        id="name"
+        [(ngModel)]="formData.name"
+        name="name"
+        placeholder="Nhập họ và tên"
+        class="input-field"
+      >
+    </div>
+
+    <div class="form-group">
+      <label for="email">Email</label>
+      <input
+        type="email"
+        id="email"
+        [(ngModel)]="formData.email"
+        name="email"
+        placeholder="Nhập email"
+        class="input-field"
+      >
+    </div>
+
+    <div class="form-group">
+      <label for="phone">Số điện thoại</label>
+      <input
+        type="tel"
+        id="phone"
+        [(ngModel)]="formData.phone"
+        name="phone"
+        placeholder="Nhập số điện thoại"
+        class="input-field"
+      >
+    </div>
+
+    <div class="form-group">
+      <label for="address">Địa chỉ</label>
+      <textarea
+        id="address"
+        [(ngModel)]="formData.address"
+        name="address"
+        placeholder="Nhập địa chỉ"
+        class="input-field textarea"
+        rows="3"
+      ></textarea>
+    </div>
+
+    <div class="form-actions">
+      <button type="button" (click)="submitForm()" class="btn btn-submit">
+        Gửi thông tin
+      </button>
+      <button type="button" (click)="resetForm()" class="btn btn-reset">
+        Đặt lại
+      </button>
+    </div>
+  </form>
+
+  @if (submittedData) {
+    <div class="result-section">
+      <h4>Thông tin đã gửi</h4>
+      <div class="result-card">
+        <p><strong>Họ và tên:</strong> {{ submittedData.name }}</p>
+        <p><strong>Email:</strong> {{ submittedData.email }}</p>
+        <p><strong>Số điện thoại:</strong> {{ submittedData.phone }}</p>
+        <p><strong>Địa chỉ:</strong> {{ submittedData.address }}</p>
+      </div>
+    </div>
+  }
+</div>

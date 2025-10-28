@@ -1,0 +1,21 @@
+<div class="shell-container">
+  <div class="shell-header">
+    <h2>Shell 2 Application</h2>
+    <span class="badge">Remote Module</span>
+  </div>
+
+  <!-- Navigation Menu -->
+  <nav class="nav-menu">
+    <button
+      *ngFor="let item of menuItems"
+      (click)="navigateTo(item.route)"
+      [class.active]="isActive(item.route)"
+      class="nav-item">
+      {{ item.label }}
+    </button>
+  </nav>
+
+  <div class="shell-content">
+    <router-outlet></router-outlet>
+  </div>
+</div>
